@@ -1,3 +1,4 @@
+using NongTraiAnhHung.Core;
 using UnityEngine;
 
 namespace NongTraiAnhHung.Combat
@@ -33,6 +34,7 @@ namespace NongTraiAnhHung.Combat
 
             _cooldown = 1f / attackSpeed;
             DamageDealer.ApplyAttack(damage, defenderDefense, _targetHealth);
+            AudioManager.Play(NongTraiAnhHung.Core.Sfx.Hit);
         }
     }
 }

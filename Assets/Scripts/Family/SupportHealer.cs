@@ -1,6 +1,7 @@
-using UnityEngine;
 using NongTraiAnhHung.Combat;
-
+using NongTraiAnhHung.Core;
+using NongTraiAnhHung.Visual;
+using UnityEngine;
 namespace NongTraiAnhHung.Family
 {
     /// <summary>Kỹ năng Support của Mẹ (mục 3): mỗi 'interval' giây hồi máu cho
@@ -15,7 +16,12 @@ namespace NongTraiAnhHung.Family
         private FamilyMember _self;
         private float _timer;
 
-        private void Awake() => _self = GetComponent<FamilyMember>();
+        private void Awake()
+        {
+            _self = GetComponent<FamilyMember>();
+            if (familyManager == null)
+                familyManager = FindFirstObjectByType<FamilyManager>();
+        }
 
         private void Update()
         {
@@ -34,7 +40,15 @@ namespace NongTraiAnhHung.Family
                 if (ratio < lowest) { lowest = ratio; target = m.Health; }
             }
 
-            if (target != null) target.Heal(target.MaxHP * healPercent);
+            if (target != null)
+            {
+                target.Heal(target.MaxHP * healPercent);
+                AudioManager.Play(Sfx.Heal);
+                var anim = GetComponent<SpriteAnimator>();
+                if (anim != null) anim.PlayHeal();
+                CombatFX.HealCast(transform.position);
+                CombatFX.Heal(target.transform.position);
+            }
         }
     }
 }

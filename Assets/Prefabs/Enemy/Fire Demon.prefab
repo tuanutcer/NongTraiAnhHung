@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 8230486346979201511}
   - component: {fileID: 3725358682325372342}
   - component: {fileID: 4059916247393724799}
+  - component: {fileID: 8542284780174401616}
   m_Layer: 0
   m_Name: Fire Demon
   m_TagString: Untagged
@@ -31,7 +32,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1, y: 0, z: 0}
-  m_LocalScale: {x: 1.2, y: 1.2, z: 1}
+  m_LocalScale: {x: 1.6, y: 1.6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -147,8 +148,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: c1e8cffc378650647b5f4dfd06b23010, type: 3}
-  m_Color: {r: 0.9, g: 0.2, b: 0.1, a: 1}
+  m_Sprite: {fileID: 21300000, guid: ab14030ef73e42d48a9cb2e89eb9aaae, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -158,3 +159,33 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &8542284780174401616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7645400525194929022}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: def2be1477ddeb641b461343167291d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NongTraiAnhHung.Visual.SpriteAnimator
+  attackFrames:
+  - {fileID: 21300000, guid: 44190fc9703bff3459de8beaba720252, type: 3}
+  - {fileID: 21300000, guid: 9e55d5c8bea14bd4d955a822bf6d329c, type: 3}
+  - {fileID: 21300000, guid: b20e0188b53944848ac3a8d3a243af8e, type: 3}
+  - {fileID: 21300000, guid: b15273fbd5e59e843aa47463da25c5ed, type: 3}
+  healFrames: []
+  hitFrame: 2
+  frameTime: 0.12
+  idleOverride: {fileID: 0}
+  breatheSpeed: 2.5
+  breatheAmount: 0.03
+  walkSpeed: 12
+  walkSway: 6
+  walkHop: 0.07
+  hitFlashTime: 0.15
+  spawnPopTime: 0.3
+  deathTime: 0.35
+  attackTime: 0.2

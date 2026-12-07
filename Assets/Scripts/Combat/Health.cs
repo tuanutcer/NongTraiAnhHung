@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using NongTraiAnhHung.Core;
 
 namespace NongTraiAnhHung.Combat
 {

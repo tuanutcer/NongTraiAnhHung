@@ -31,7 +31,13 @@ namespace NongTraiAnhHung.UI
             foreach (var row in rows)
             {
                 var captured = row; // tránh lỗi closure trong vòng lặp
-                captured.upgradeButton.onClick.AddListener(() => _upgradeManager.TryUpgrade(_selectedMember, captured.stat));
+                captured.upgradeButton.onClick.AddListener(() =>
+                {
+                    int before = _upgradeManager.GetUpgradeLevel(_selectedMember, captured.stat);
+                    _upgradeManager.TryUpgrade(_selectedMember, captured.stat);
+                    int after = _upgradeManager.GetUpgradeLevel(_selectedMember, captured.stat);
+                    if (after > before) AudioManager.Play(Sfx.Upgrade);
+                });
             }
         }
 
@@ -45,6 +51,7 @@ namespace NongTraiAnhHung.UI
         public void SelectMe() => SelectMember(MemberType.Me);
         public void SelectConTrai() => SelectMember(MemberType.ConTrai);
         public void SelectConGai() => SelectMember(MemberType.ConGai);
+
         private void RefreshRows()
         {
             foreach (var row in rows)

@@ -19,7 +19,13 @@ namespace NongTraiAnhHung.Family
 
         public event Action OnAllDead;
         private bool _allDeadFired;
-
+        private void Awake()
+        {
+            // Tắt các thành viên chưa mở khóa (kể cả khi quên tắt trong scene).
+            foreach (var m in allMembers)
+                if (m != null && !_unlocked.Contains(m.Type))
+                    m.gameObject.SetActive(false);
+        }
         public bool AllDead
         {
             get
@@ -39,26 +45,83 @@ namespace NongTraiAnhHung.Family
 
         public void SetUnlocked(MemberType type)
         {
+           
             _unlocked.Add(type);
             var member = allMembers.FirstOrDefault(m => m.Type == type);
             if (member != null) member.gameObject.SetActive(true);
         }
-
         public bool IsUnlocked(MemberType type) => _unlocked.Contains(type);
-        
-        private static readonly MemberType[] ThreatPriority =
-            { MemberType.Bo, MemberType.ConTrai, MemberType.Me, MemberType.ConGai };
+        // Hàng trước chịu đòn: Bố và Con trai. Hàng sau: Mẹ và Con gái.
+        private static bool IsFrontline(MemberType t) => t == MemberType.Bo || t == MemberType.ConTrai;
 
+        private readonly List<FamilyMember> _tmp = new List<FamilyMember>();
+
+        /// <summary>Quái chọn ngẫu nhiên giữa Bố và Con trai còn sống.
+        /// Nếu cả hai gục thì mới đánh Mẹ / Con gái.</summary>
         public FamilyMember GetPriorityTarget()
         {
-            foreach (var type in ThreatPriority)
-            {
-                foreach (var m in ActiveMembers())
-                    if (m.Type == type && !m.Health.IsDead) return m;
-            }
-            return null;
+            _tmp.Clear();
+            foreach (var m in ActiveMembers())
+                if (!m.Health.IsDead && IsFrontline(m.Type)) _tmp.Add(m);
+
+            if (_tmp.Count > 0) return _tmp[UnityEngine.Random.Range(0, _tmp.Count)];
+
+            foreach (var m in ActiveMembers())
+                if (!m.Health.IsDead) _tmp.Add(m);
+
+            return _tmp.Count > 0 ? _tmp[UnityEngine.Random.Range(0, _tmp.Count)] : null;
         }
 
+       
+        public FamilyMember GetPriorityTarget(int seed)
+        {
+            _tmp.Clear();
+            foreach (var m in ActiveMembers())
+                if (!m.Health.IsDead && IsFrontline(m.Type)) _tmp.Add(m);
+            if (_tmp.Count == 0)
+                foreach (var m in ActiveMembers())
+                    if (!m.Health.IsDead) _tmp.Add(m);
+            if (_tmp.Count == 0) return null;
+            return _tmp[Mathf.Abs(seed) % _tmp.Count];
+        }
+
+        // Đếm số quái đang đánh từng thành viên để chia đều
+        private readonly Dictionary<FamilyMember, int> _attackers = new Dictionary<FamilyMember, int>();
+
+        // Bố chịu đòn tốt hơn nên được "gánh" nhiều quái hơn (1.5 : 1)
+        private static float TankWeight(MemberType t) => t == MemberType.Bo ? 1.5f : 1f;
+
+        /// <summary>Chọn người ít bị đánh nhất (theo tỉ lệ), tính luôn quái này vào.</summary>
+        public FamilyMember AcquireTarget()
+        {
+            _tmp.Clear();
+            foreach (var m in ActiveMembers())
+                if (!m.Health.IsDead && IsFrontline(m.Type)) _tmp.Add(m);
+            if (_tmp.Count == 0)
+                foreach (var m in ActiveMembers())
+                    if (!m.Health.IsDead) _tmp.Add(m);
+            if (_tmp.Count == 0) return null;
+
+            FamilyMember best = null;
+            float bestScore = float.MaxValue;
+            foreach (var m in _tmp)
+            {
+                _attackers.TryGetValue(m, out int c);
+                float score = (c + 1) / TankWeight(m.Type) + UnityEngine.Random.Range(0f, 0.2f); // nhiễu nhỏ để hoà thì chọn ngẫu nhiên
+                if (score < bestScore) { bestScore = score; best = m; }
+            }
+
+            _attackers.TryGetValue(best, out int cur);
+            _attackers[best] = cur + 1;
+            return best;
+        }
+
+        /// <summary>Quái đổi mục tiêu hoặc chết thì trả lại 1 suất.</summary>
+        public void ReleaseTarget(FamilyMember m)
+        {
+            if (m == null) return;
+            if (_attackers.TryGetValue(m, out int c) && c > 0) _attackers[m] = c - 1;
+        }
         public FamilyMember GetNearestAlive(Vector3 fromPosition)
         {
             FamilyMember best = null;

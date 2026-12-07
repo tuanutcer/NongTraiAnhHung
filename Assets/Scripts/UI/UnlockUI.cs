@@ -6,10 +6,6 @@ using NongTraiAnhHung.Progression;
 
 namespace NongTraiAnhHung.UI
 {
-    /// <summary>
-    /// Unlock Popup (mục 9): "Hiển thị thông báo MỞ KHÓA khi đạt Level 5, 10 hoặc 15,
-    /// kèm tên thành viên, vai trò và nút Tiếp tục."
-    /// </summary>
     public class UnlockUI : MonoBehaviour
     {
         [SerializeField] private GameObject popupRoot; // tắt sẵn trong Inspector
@@ -17,25 +13,68 @@ namespace NongTraiAnhHung.UI
         [SerializeField] private TMP_Text roleText;
         [SerializeField] private Button continueButton;
 
-        private static readonly System.Collections.Generic.Dictionary<MemberType, string> Roles = new()
+        [Header("Mới (tùy chọn)")]
+        [SerializeField] private TMP_Text titleText;    // "MỞ KHÓA!"
+        [SerializeField] private Image portraitImage;   // hình nhân vật vừa mở khóa
+        [SerializeField] private Sprite[] portraits;    // thứ tự: Bố, Mẹ, Con trai, Con gái
+
+        private static string VietName(MemberType m)
         {
-            { MemberType.Bo, "Tank / Melee" },
-            { MemberType.Me, "Support" },
-            { MemberType.ConTrai, "Melee DPS" },
-            { MemberType.ConGai, "Ranged DPS" },
-        };
+            switch (m)
+            {
+                case MemberType.Bo: return "Bố";
+                case MemberType.Me: return "Mẹ";
+                case MemberType.ConTrai: return "Con trai";
+                case MemberType.ConGai: return "Con gái";
+                default: return m.ToString();
+            }
+        }
+
+        private static string VietRole(MemberType m)
+        {
+            switch (m)
+            {
+                case MemberType.Bo: return "Đỡ đòn, cận chiến";
+                case MemberType.Me: return "Hỗ trợ, hồi máu";
+                case MemberType.ConTrai: return "Sát thương cận chiến";
+                case MemberType.ConGai: return "Sát thương tầm xa";
+                default: return "";
+            }
+        }
+
+        private static int PortraitIndex(MemberType m)
+        {
+            switch (m)
+            {
+                case MemberType.Bo: return 0;
+                case MemberType.Me: return 1;
+                case MemberType.ConTrai: return 2;
+                case MemberType.ConGai: return 3;
+                default: return -1;
+            }
+        }
 
         public void Bind(UnlockManager unlockManager)
         {
             unlockManager.OnMemberUnlocked += ShowPopup;
-            continueButton.onClick.AddListener(() => popupRoot.SetActive(false));
-            popupRoot.SetActive(false);
+            continueButton.onClick.AddListener(() =>
+            {
+                AudioManager.Play(Sfx.Click);
+                popupRoot.SetActive(false);
+            });
         }
 
         private void ShowPopup(MemberType member)
         {
-            nameText.text = $"MỞ KHÓA: {member}";
-            roleText.text = Roles.TryGetValue(member, out var r) ? r : "";
+            AudioManager.Play(Sfx.Unlock);
+            if (titleText != null) titleText.text = "MỞ KHÓA!";
+            nameText.text = $"{VietName(member)} gia nhập đội!";
+            roleText.text = VietRole(member);
+
+            int idx = PortraitIndex(member);
+            if (portraitImage != null && portraits != null && idx >= 0 && idx < portraits.Length)
+                portraitImage.sprite = portraits[idx];
+
             popupRoot.SetActive(true);
         }
     }

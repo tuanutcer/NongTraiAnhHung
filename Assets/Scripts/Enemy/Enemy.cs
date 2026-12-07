@@ -1,5 +1,6 @@
-using UnityEngine;
 using NongTraiAnhHung.Combat;
+using NongTraiAnhHung.Core;
+using UnityEngine;
 
 namespace NongTraiAnhHung.Enemy
 {
@@ -39,6 +40,7 @@ namespace NongTraiAnhHung.Enemy
         {
             Health = GetComponent<Health>();
             AutoAttack = GetComponent<AutoAttack>();
+            Health.OnDeath += _ => AudioManager.Play(Sfx.EnemyDie);
         }
 
         /// <summary>Gọi bởi EnemySpawner ngay sau khi Instantiate, theo hệ số khu vực (mục 7 - bảng Area).</summary>

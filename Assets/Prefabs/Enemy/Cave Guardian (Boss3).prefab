@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 8230486346979201511}
   - component: {fileID: 3725358682325372342}
   - component: {fileID: 6183403663645034036}
+  - component: {fileID: 8444791635266385247}
   m_Layer: 0
   m_Name: Cave Guardian (Boss3)
   m_TagString: Untagged
@@ -31,7 +32,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1, y: 0, z: 0}
-  m_LocalScale: {x: 3, y: 3, z: 1}
+  m_LocalScale: {x: 2.8, y: 2.8, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -147,8 +148,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 7fe53c3a300f0e64580e022f5c145474, type: 3}
-  m_Color: {r: 0.4, g: 0.4, b: 0.55, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 14284712fb7bfa1419ee6c1bf854c37e, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -158,3 +159,33 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &8444791635266385247
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7645400525194929022}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: def2be1477ddeb641b461343167291d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NongTraiAnhHung.Visual.SpriteAnimator
+  attackFrames:
+  - {fileID: 21300000, guid: f30aa6604dde63f4a8faa0c95abc3f28, type: 3}
+  - {fileID: 21300000, guid: e234209e67464264e83a01b4ee5656d9, type: 3}
+  - {fileID: 21300000, guid: 07ca8f0b4dd6f9747a48c23460763063, type: 3}
+  - {fileID: 21300000, guid: 887e9904d44070b4f8ae8753c22d445c, type: 3}
+  healFrames: []
+  hitFrame: 2
+  frameTime: 0.12
+  idleOverride: {fileID: 0}
+  breatheSpeed: 2.5
+  breatheAmount: 0.03
+  walkSpeed: 12
+  walkSway: 6
+  walkHop: 0.07
+  hitFlashTime: 0.15
+  spawnPopTime: 0.3
+  deathTime: 0.35
+  attackTime: 0.2

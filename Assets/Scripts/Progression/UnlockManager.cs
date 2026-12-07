@@ -45,12 +45,21 @@ namespace NongTraiAnhHung.Progression
         /// <summary>Gọi lúc load save: mở lại thành viên đã lưu, rồi bù thêm theo Level hiện tại.</summary>
         public void ApplyUnlockedFromSave(IEnumerable<MemberType> unlockedMembers)
         {
+            int lv = levelManager.CurrentLevel;
             foreach (var m in unlockedMembers)
             {
+                if (!MeetsLevel(m, lv)) continue;   // save sai/cũ thì bỏ qua
                 familyManager.SetUnlocked(m);
                 upgradeManager.RecalculateMember(m);
             }
-            HandleLevelChanged(levelManager.CurrentLevel);
+            HandleLevelChanged(lv);
+        }
+
+        private static bool MeetsLevel(MemberType m, int level)
+        {
+            foreach (var (req, member) in UnlockTable)
+                if (member == m) return level >= req;
+            return true; // Bố luôn được mở
         }
     }
 }

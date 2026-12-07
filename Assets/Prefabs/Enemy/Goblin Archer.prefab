@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 8230486346979201511}
   - component: {fileID: 3725358682325372342}
   - component: {fileID: 5065023921251523106}
+  - component: {fileID: 3912043064334806597}
   m_Layer: 0
   m_Name: Goblin Archer
   m_TagString: Untagged
@@ -31,7 +32,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1, y: 0, z: 0}
-  m_LocalScale: {x: 1.2, y: 1.2, z: 1}
+  m_LocalScale: {x: 1.6, y: 1.6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -97,7 +98,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NongTraiAnhHung.Enemy.EnemyAI
   moveSpeed: 2
-  attackRange: 3
+  attackRange: 2
 --- !u!212 &5065023921251523106
 SpriteRenderer:
   serializedVersion: 3
@@ -147,8 +148,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: ff76f7adf3841fe4c8bfd1a14d8d189f, type: 3}
-  m_Color: {r: 0.55, g: 0.85, b: 0.3, a: 1}
+  m_Sprite: {fileID: 21300000, guid: d90f5eb4af473124fbdcfa96615540d6, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -158,3 +159,33 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &3912043064334806597
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7645400525194929022}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: def2be1477ddeb641b461343167291d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NongTraiAnhHung.Visual.SpriteAnimator
+  attackFrames:
+  - {fileID: 21300000, guid: 6acc92a9889acdf4e9c08bdbdd166b26, type: 3}
+  - {fileID: 21300000, guid: 2089c7e9736b2ef42a9970115f797834, type: 3}
+  - {fileID: 21300000, guid: 48e68a0969145d84db23644d34b9efb1, type: 3}
+  - {fileID: 21300000, guid: 99a97f4a058849a4095392093e116e24, type: 3}
+  healFrames: []
+  hitFrame: 2
+  frameTime: 0.12
+  idleOverride: {fileID: 21300000, guid: 4e9b405ac6c1b1b44a0500c76f67c7b2, type: 3}
+  breatheSpeed: 2.5
+  breatheAmount: 0.03
+  walkSpeed: 12
+  walkSway: 6
+  walkHop: 0.07
+  hitFlashTime: 0.15
+  spawnPopTime: 0.3
+  deathTime: 0.35
+  attackTime: 0.2

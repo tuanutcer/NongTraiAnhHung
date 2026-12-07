@@ -25,7 +25,8 @@ namespace NongTraiAnhHung.UI
 
         private void Refresh()
         {
-            areaText.text = $"Khu vực: {areaManager.CurrentArea.areaName}";
+            areaText.text = $"Khu {areaManager.CurrentAreaNumber}\n" +
+                            $"<size=75%><color=#6B4A2E>{areaManager.CurrentArea.areaName}</color></size>";
             prevButton.interactable = areaManager.CurrentAreaNumber > 1;
             nextButton.interactable = areaManager.CurrentAreaNumber < areaManager.HighestUnlockedNumber;
         }

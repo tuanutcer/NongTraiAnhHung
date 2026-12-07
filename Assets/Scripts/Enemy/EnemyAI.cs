@@ -1,7 +1,8 @@
-using UnityEngine;
 using NongTraiAnhHung.Combat;
 using NongTraiAnhHung.Family;
 using NongTraiAnhHung.Farm;
+using NongTraiAnhHung.Visual;
+using UnityEngine;
 
 namespace NongTraiAnhHung.Enemy
 {
@@ -25,7 +26,10 @@ namespace NongTraiAnhHung.Enemy
         private FamilyMember _currentTargetMember;
 
         private void Awake() => _self = GetComponent<EnemyUnit>();
-
+        private void OnDestroy()
+        {
+            if (_familyManager != null) _familyManager.ReleaseTarget(_currentTargetMember);
+        }
         public void Init(FamilyManager familyManager, FarmHealth farmHealth, Transform farmPoint)
         {
             _familyManager = familyManager;
@@ -55,7 +59,13 @@ namespace NongTraiAnhHung.Enemy
                 return;
             }
 
-            _currentTargetMember = _familyManager.GetPriorityTarget();
+            // Chọn mục tiêu MỘT LẦN, giữ cho đến khi người đó gục
+            if (_currentTargetMember == null || _currentTargetMember.Health.IsDead)
+            {
+                _familyManager.ReleaseTarget(_currentTargetMember);
+                _currentTargetMember = _familyManager.AcquireTarget();
+            }
+
             if (_currentTargetMember == null) { _state = State.MoveToFarm; return; }
 
             float dist = Vector3.Distance(transform.position, _currentTargetMember.transform.position);
@@ -77,7 +87,10 @@ namespace NongTraiAnhHung.Enemy
             if (dist > attackRange) { _state = State.MoveToFamily; return; }
 
             _self.AutoAttack.SetTarget(_currentTargetMember.Health);
+            float before = _currentTargetMember.Health.CurrentHP;
             _self.AutoAttack.Tick(_currentTargetMember.CurrentDefense);
+            if (_currentTargetMember.Health.CurrentHP < before - 0.01f)
+                CombatFX.EnemyAttack(_self, _currentTargetMember.transform.position);
         }
 
         private void TickMoveToFarm()
@@ -98,7 +111,6 @@ namespace NongTraiAnhHung.Enemy
         private void MoveTowards(Vector3 destination)
         {
             Vector3 dir = (destination - transform.position);
-            dir.y = 0f;
             if (dir.sqrMagnitude < 0.0001f) return;
             dir.Normalize();
             transform.position += dir * moveSpeed * Time.deltaTime;
